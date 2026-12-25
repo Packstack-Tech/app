@@ -59,6 +59,8 @@ export const uploadUserAvatar = (data: UploadAvatar) => {
   })
 }
 
+export const deleteUserAvatar = () => http.delete<User>('/user/avatar')
+
 export const updateUser = (data: UpdateUser) => http.put<User>('/user', data)
 
 export const sendOtp = (data: SendOtpRequest) =>

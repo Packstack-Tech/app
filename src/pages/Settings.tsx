@@ -12,9 +12,10 @@ import {
   FormMessage,
 } from '@/components/ui/Form'
 import { Preferences } from '@/containers/Dashboard/Preferences'
+import { AvatarSettings } from '@/containers/Settings/AvatarSettings'
 import { ConnectedApps } from '@/containers/Settings/ConnectedApps'
-import { OverpackSettings } from '@/containers/Settings/OverpackSettings'
 import { DeleteAccount } from '@/containers/Settings/DeleteAccount'
+import { OverpackSettings } from '@/containers/Settings/OverpackSettings'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useUser } from '@/hooks/useUser'
 import { Mixpanel } from '@/lib/mixpanel'
@@ -54,6 +55,10 @@ export const Settings = () => {
         <h2>Settings</h2>
         <p className="text-sm">Manage your account and preferences.</p>
       </div>
+
+      <AvatarSettings />
+
+      <hr className="border-border" />
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <Form {...form}>

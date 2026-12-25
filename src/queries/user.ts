@@ -9,11 +9,13 @@ import {
 import { useToast } from '@/hooks/useToast'
 import {
   deleteAccount,
+  deleteUserAvatar,
   getUser,
   googleAuth,
   resendVerificationEmail,
   sendOtp,
   updateUser,
+  uploadUserAvatar,
   verifyOtp,
 } from '@/lib/api'
 import { clearAttribution, getAttribution } from '@/lib/attribution'
@@ -21,7 +23,12 @@ import { getCurrency } from '@/lib/currencies'
 import { useDisplayPrefs } from '@/lib/displayPrefs'
 import { Mixpanel } from '@/lib/mixpanel'
 import { getConversionUnit } from '@/lib/weight'
-import { SendOtpRequest, UpdateUser, VerifyOtpRequest } from '@/types/api'
+import {
+  SendOtpRequest,
+  UpdateUser,
+  UploadAvatar,
+  VerifyOtpRequest,
+} from '@/types/api'
 
 export const USER_QUERY = 'user'
 
@@ -152,5 +159,27 @@ export const useUpdateUser = () => {
         title: '✅ Settings updated',
       })
     },
+  })
+}
+
+export const useUploadAvatar = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (params: UploadAvatar) => {
+      const res = await uploadUserAvatar(params)
+      return res.data
+    },
+    onSuccess: user => queryClient.setQueryData([USER_QUERY], user),
+  })
+}
+
+export const useDeleteAvatar = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async () => {
+      const res = await deleteUserAvatar()
+      return res.data
+    },
+    onSuccess: user => queryClient.setQueryData([USER_QUERY], user),
   })
 }
