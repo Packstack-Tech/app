@@ -3,7 +3,6 @@ import {
   CheckSquare,
   Download,
   Flame,
-  Link,
   PackageOpen,
   Scale,
   Settings,
@@ -23,6 +22,7 @@ import {
 } from '@/components/ui/DropdownMenu'
 import { WeightValue } from '@/components/WeightValue'
 import { BreakdownDialog } from '@/containers/BreakdownDialog'
+import { ShareButton } from '@/containers/Share/ShareButton'
 import { useCategorizedPackItems } from '@/hooks/useCategorizedPackItems'
 import { useDisplayPrefs, useToggleWeightSystem, useWeightSystem } from '@/hooks/useDisplayPrefs'
 import { useOverpack } from '@/hooks/useOverpack'
@@ -96,7 +96,7 @@ export const PackingList: FC<Props> = ({ trip }) => {
 
   const currentPack = packs[selectedIndex]
   const isSavedPack = !!currentPack?.id
-  const currentItems = currentPack?.items ?? []
+  const currentItems = useMemo(() => currentPack?.items ?? [], [currentPack])
 
   const weights = useMemo(
     () => calculateWeightBreakdown(currentItems, unit),
@@ -152,7 +152,7 @@ export const PackingList: FC<Props> = ({ trip }) => {
       <colgroup>
         <col style={{ width: 30 }} />
         {tableCols.map((col, i) => (
-          <col key={i} style={{ width: (col.meta as any)?.style?.width }} />
+          <col key={i} style={{ width: (col.meta as { style?: { width?: string | number } })?.style?.width }} />
         ))}
       </colgroup>
     ),
@@ -213,22 +213,6 @@ export const PackingList: FC<Props> = ({ trip }) => {
                 </DropdownMenuItem>
                 {!!trip && (
                   <DropdownMenuItem
-                    onClick={() => {
-                      navigator.clipboard.writeText(
-                        `https://packstack.io/pack/${trip.uuid}`
-                      )
-                      Mixpanel.track('Trip:Copy shareable link', {
-                        id: trip.uuid,
-                      })
-                      toast({ title: 'Link copied', duration: 1000 })
-                    }}
-                  >
-                    <Link size={14} />
-                    Copy Public URL
-                  </DropdownMenuItem>
-                )}
-                {!!trip && (
-                  <DropdownMenuItem
                     onClick={async () => {
                       try {
                         // Fetch first, then write: the markdown is the payload,
@@ -259,6 +243,7 @@ export const PackingList: FC<Props> = ({ trip }) => {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+          {trip && <ShareButton trip={trip} />}
           {!trip && (
             <Button
               type="submit"

@@ -20,6 +20,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/Tooltip'
+import { VisibilityBadge } from '@/components/VisibilityBadge'
 import { useTripLimit } from '@/hooks/useTripLimit'
 import { useUnits } from '@/hooks/useUnits'
 import { labelFor, TERRAIN_OPTIONS } from '@/lib/tripDetails'
@@ -148,7 +149,10 @@ export const PackCard: FC<Props> = ({ trip, showCountdown, highlight }) => {
           </div>
         )}
 
-        <p className="mt-auto pt-1 text-xs text-muted-foreground/70">Created {created}</p>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+          <p className="text-xs text-muted-foreground/70">Created {created}</p>
+          <VisibilityBadge visibility={trip.visibility} />
+        </div>
       </Link>
 
       {!removed && (

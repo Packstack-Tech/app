@@ -3,7 +3,7 @@ import { Currency } from '@/lib/currencies'
 
 import { AvatarImage } from './image'
 import { Unit } from './item'
-import { Trip } from './trip'
+import { Trip, Visibility } from './trip'
 
 export type OverpackMode = 'off' | 'warn' | 'block'
 
@@ -11,6 +11,8 @@ export type User = {
   id: number
   email: string
   username: string
+  /** How many times it was changed; limited to USERNAME_CHANGES_MAX. */
+  username_changes: number
   display_name?: string
   unit_weight: SYSTEM_UNIT
   unit_distance: DISTANCE
@@ -27,6 +29,8 @@ export type User = {
   /** Over-pack check: packing more of an item than the closet says you own. */
   overpack_mode: OverpackMode
   overpack_include_consumables: boolean
+  /** What new trips start with. Copies of a trip start unlisted. */
+  default_trip_visibility: Visibility
 
   instagram_url: string | null
   youtube_url: string | null

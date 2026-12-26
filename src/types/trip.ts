@@ -18,6 +18,8 @@ type BaseTrip = {
   enrich_status?: 'pending' | 'processing' | 'completed' | 'failed' | null
 }
 
+export type Visibility = 'private' | 'unlisted' | 'public'
+
 export type CreateTrip = BaseTrip
 
 export type TripFormProps = CreateTrip
@@ -31,7 +33,7 @@ export type Trip = BaseTrip & {
   id: number
   uuid: string
   user_id: number
-  published: boolean
+  visibility: Visibility
   removed: boolean
   created_at: string
   updated_at: string

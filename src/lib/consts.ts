@@ -85,6 +85,10 @@ export const FREE_KIT_LIMIT = 1
 // Packs tab, this one caps the pack variants inside one trip.
 export const FREE_PACKS_PER_TRIP = 1
 
+// The "finish your profile" card and the "make this public" nudge on the Packs
+// page. Turn on when public profile pages are live.
+export const SOCIAL_PROMPTS_ENABLED: boolean = false
+
 // Mobile app store listings. Used by the "Get the app" bar shown to
 // phone-sized browsers in the web app and by the iOS Smart App Banner in
 // index.html (app-id below must match APP_STORE_URL).

@@ -17,6 +17,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/Tooltip'
+import { VisibilityBadge } from '@/components/VisibilityBadge'
 import { WeightValue } from '@/components/WeightValue'
 import { BreakdownDialog } from '@/containers/BreakdownDialog'
 import { CalorieEstimate } from '@/containers/CalorieEstimate/CalorieEstimate'
@@ -136,6 +137,7 @@ export const TripSidebar: FC<Props> = ({ trip, onEditDetails }) => {
             Edit
           </button>
         </div>
+        <VisibilityBadge visibility={trip.visibility} className="self-start" />
         {trip.notes && <NotesField text={trip.notes} />}
       </SidebarHeader>
 

@@ -8,9 +8,11 @@ import { Button } from '@/components/ui'
 import { ScrollArea } from '@/components/ui/ScrollArea'
 import { NewTripModal } from '@/containers/NewTripModal'
 import { PastPacks } from '@/containers/Packs/PastPacks'
+import { SocialPrompts } from '@/containers/Packs/SocialPrompts'
 import { UpcomingPacks } from '@/containers/Packs/UpcomingPacks'
 import { useTripLimit } from '@/hooks/useTripLimit'
 import { useUser } from '@/hooks/useUser'
+import { SOCIAL_PROMPTS_ENABLED } from '@/lib/consts'
 import { Trip } from '@/types/trip'
 
 export const PacksPage: FC = () => {
@@ -102,6 +104,7 @@ export const PacksPage: FC = () => {
             </EmptyState>
           )}
 
+          {SOCIAL_PROMPTS_ENABLED && <SocialPrompts />}
           <UpcomingPacks trips={upcoming} />
           <PastPacks trips={past} labeled={upcoming.length > 0} />
         </div>

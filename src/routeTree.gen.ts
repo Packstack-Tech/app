@@ -21,6 +21,7 @@ import { Route as AppPacksRouteImport } from './routes/_app/packs'
 import { Route as AppKitsRouteImport } from './routes/_app/kits'
 import { Route as AppInventoryRouteImport } from './routes/_app/inventory'
 import { Route as AppInventoryIndexRouteImport } from './routes/_app/inventory.index'
+import { Route as AppSettingsProfileRouteImport } from './routes/_app/settings_.profile'
 import { Route as AppPackIdRouteImport } from './routes/_app/pack.$id'
 import { Route as AppInventoryNewRouteImport } from './routes/_app/inventory.new'
 import { Route as AppInventoryItemIdRouteImport } from './routes/_app/inventory.$itemId'
@@ -84,6 +85,11 @@ const AppInventoryIndexRoute = AppInventoryIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppInventoryRoute,
 } as any)
+const AppSettingsProfileRoute = AppSettingsProfileRouteImport.update({
+  id: '/settings_/profile',
+  path: '/settings/profile',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPackIdRoute = AppPackIdRouteImport.update({
   id: '/pack/$id',
   path: '/pack/$id',
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/inventory/$itemId': typeof AppInventoryItemIdRoute
   '/inventory/new': typeof AppInventoryNewRoute
   '/pack/$id': typeof AppPackIdRoute
+  '/settings/profile': typeof AppSettingsProfileRoute
   '/inventory/': typeof AppInventoryIndexRoute
 }
 export interface FileRoutesByTo {
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/inventory/$itemId': typeof AppInventoryItemIdRoute
   '/inventory/new': typeof AppInventoryNewRoute
   '/pack/$id': typeof AppPackIdRoute
+  '/settings/profile': typeof AppSettingsProfileRoute
   '/inventory': typeof AppInventoryIndexRoute
 }
 export interface FileRoutesById {
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/_app/inventory/$itemId': typeof AppInventoryItemIdRoute
   '/_app/inventory/new': typeof AppInventoryNewRoute
   '/_app/pack/$id': typeof AppPackIdRoute
+  '/_app/settings_/profile': typeof AppSettingsProfileRoute
   '/_app/inventory/': typeof AppInventoryIndexRoute
 }
 export interface FileRouteTypes {
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/inventory/$itemId'
     | '/inventory/new'
     | '/pack/$id'
+    | '/settings/profile'
     | '/inventory/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/inventory/$itemId'
     | '/inventory/new'
     | '/pack/$id'
+    | '/settings/profile'
     | '/inventory'
   id:
     | '__root__'
@@ -197,6 +208,7 @@ export interface FileRouteTypes {
     | '/_app/inventory/$itemId'
     | '/_app/inventory/new'
     | '/_app/pack/$id'
+    | '/_app/settings_/profile'
     | '/_app/inventory/'
   fileRoutesById: FileRoutesById
 }
@@ -293,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppInventoryIndexRouteImport
       parentRoute: typeof AppInventoryRoute
     }
+    '/_app/settings_/profile': {
+      id: '/_app/settings_/profile'
+      path: '/settings/profile'
+      fullPath: '/settings/profile'
+      preLoaderRoute: typeof AppSettingsProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/pack/$id': {
       id: '/_app/pack/$id'
       path: '/pack/$id'
@@ -340,6 +359,7 @@ interface AppRouteChildren {
   AppSettingsRoute: typeof AppSettingsRoute
   AppIndexRoute: typeof AppIndexRoute
   AppPackIdRoute: typeof AppPackIdRoute
+  AppSettingsProfileRoute: typeof AppSettingsProfileRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -349,6 +369,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppSettingsRoute: AppSettingsRoute,
   AppIndexRoute: AppIndexRoute,
   AppPackIdRoute: AppPackIdRoute,
+  AppSettingsProfileRoute: AppSettingsProfileRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

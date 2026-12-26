@@ -7,9 +7,17 @@ import {
 
 import { useSubscription } from '@/hooks/useSubscription'
 import { useToast } from '@/hooks/useToast'
-import { cloneTrip, createTrip, deleteTrip, editTrip, getTrip } from '@/lib/api'
+import {
+  cloneTrip,
+  createTrip,
+  deleteTrip,
+  editTrip,
+  getTrip,
+  updateTripVisibility,
+} from '@/lib/api'
 import { Mixpanel } from '@/lib/mixpanel'
-import { CreateTrip, EditTrip } from '@/types/trip'
+import { CreateTrip, EditTrip, Trip, Visibility } from '@/types/trip'
+import { User } from '@/types/user'
 
 import { USER_QUERY } from './user'
 
@@ -90,18 +98,30 @@ export const useUpdateTrip = () => {
   })
 }
 
-// export const useToggleTripPublic = () => {
-//   const queryClient = useQueryClient()
-//   return useMutation(
-//     async (tripId: number) => {
-//       const res = await toggleTripPublish(tripId)
-//       return res.data
-//     },
-//     {
-//       onSuccess: (data) => queryClient.invalidateQueries([TRIP_QUERY, data.id])
-//     }
-//   )
-// }
+export const useUpdateTripVisibility = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (params: { id: number; visibility: Visibility }) => {
+      const res = await updateTripVisibility(params.id, params.visibility)
+      return res.data
+    },
+    onSuccess: ({ id, visibility }) => {
+      // The trip is cached by its id as a string and as a number, and again in
+      // the user's list.
+      queryClient.setQueriesData<Trip>({ queryKey: [TRIP_QUERY] }, trip =>
+        trip?.id === id ? { ...trip, visibility } : trip
+      )
+      queryClient.setQueryData<User>(
+        [USER_QUERY],
+        user =>
+          user && {
+            ...user,
+            trips: user.trips.map(t => (t.id === id ? { ...t, visibility } : t)),
+          }
+      )
+    },
+  })
+}
 
 // export const useUploadTripImage = () => {
 //   const queryClient = useQueryClient()

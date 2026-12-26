@@ -11,10 +11,12 @@ import {
   deleteAccount,
   deleteUserAvatar,
   getUser,
+  getUsernameAvailable,
   googleAuth,
   resendVerificationEmail,
   sendOtp,
   updateUser,
+  updateUsername,
   uploadUserAvatar,
   verifyOtp,
 } from '@/lib/api'
@@ -24,11 +26,13 @@ import { useDisplayPrefs } from '@/lib/displayPrefs'
 import { Mixpanel } from '@/lib/mixpanel'
 import { getConversionUnit } from '@/lib/weight'
 import {
+  SaveProfile,
   SendOtpRequest,
   UpdateUser,
   UploadAvatar,
   VerifyOtpRequest,
 } from '@/types/api'
+import { User } from '@/types/user'
 
 export const USER_QUERY = 'user'
 
@@ -161,6 +165,37 @@ export const useUpdateUser = () => {
     },
   })
 }
+
+/** The public profile. The username goes first: it's the part that can be
+ * refused, and then nothing has been saved. */
+export const useSaveProfile = () => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ username, fields }: SaveProfile) => {
+      let user: User | undefined
+      if (username) {
+        user = (await updateUsername(username)).data
+        queryClient.setQueryData([USER_QUERY], user)
+      }
+      if (Object.keys(fields).length > 0) {
+        user = (await updateUser(fields)).data
+        queryClient.setQueryData([USER_QUERY], user)
+      }
+      return user
+    },
+  })
+}
+
+export const useUsernameAvailability = (username: string, enabled: boolean) =>
+  useQuery({
+    queryKey: ['username-available', username],
+    queryFn: async () => {
+      const res = await getUsernameAvailable(username)
+      return res.data
+    },
+    enabled,
+    retry: false,
+  })
 
 export const useUploadAvatar = () => {
   const queryClient = useQueryClient()

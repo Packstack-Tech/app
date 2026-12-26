@@ -8,6 +8,7 @@ import {
   UpdateUser,
   UploadAvatar,
   UploadInventory,
+  UsernameAvailability,
   VerifyOtpRequest,
 } from '@/types/api'
 import {
@@ -35,7 +36,7 @@ import {
   CatalogProduct,
   CatalogProductOption,
 } from '@/types/resources'
-import { CreateTrip, EditTrip, Trip } from '@/types/trip'
+import { CreateTrip, EditTrip, Trip, Visibility } from '@/types/trip'
 import { User } from '@/types/user'
 
 import { http } from './base'
@@ -44,9 +45,6 @@ import { http } from './base'
  * User endpoints
  */
 export const getUser = () => http.get<User>('/user')
-
-export const getProfile = (username: string) =>
-  http.get<User>(`/user/profile/${username}`)
 
 export const uploadUserAvatar = (data: UploadAvatar) => {
   const formData = new FormData()
@@ -62,6 +60,14 @@ export const uploadUserAvatar = (data: UploadAvatar) => {
 export const deleteUserAvatar = () => http.delete<User>('/user/avatar')
 
 export const updateUser = (data: UpdateUser) => http.put<User>('/user', data)
+
+export const getUsernameAvailable = (username: string) =>
+  http.get<UsernameAvailability>('/user/username-available', {
+    params: { username },
+  })
+
+export const updateUsername = (username: string) =>
+  http.put<User>('/user/username', { username })
 
 export const sendOtp = (data: SendOtpRequest) =>
   http.post<{ sent: boolean }>('/user/send-otp', data)
@@ -92,13 +98,16 @@ export const createTrip = (data: CreateTrip) => http.post<Trip>('/trip', data)
 
 export const editTrip = (data: EditTrip) => http.put<Trip>('/trip', data)
 
+export const updateTripVisibility = (tripId: number, visibility: Visibility) =>
+  http.put<Trip>(`/trip/${tripId}/visibility`, { visibility })
+
 export const cloneTrip = (tripId: number) =>
   http.post<Trip>(`/trip/${tripId}/clone`)
 
 export const deleteTrip = (tripId: number) =>
   http.delete<boolean>(`/trip/${tripId}`)
 
-/** Trip + packs + totals as markdown for pasting into an AI assistant. Public; keyed on trip uuid or id. */
+/** Trip + packs + totals as markdown for pasting into an AI assistant. Opens a private trip for its owner only. */
 export const getTripAiReview = (tripKey: string | number) =>
   http.get<string>(`/trip/${tripKey}/ai-review`, {
     responseType: 'text',

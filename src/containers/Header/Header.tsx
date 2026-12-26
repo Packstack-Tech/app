@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   ExternalLink,
+  IdCard,
   LogOut,
   MessageSquare,
   Moon,
@@ -134,6 +135,11 @@ export const Header = () => {
               <DropdownMenuItem onClick={() => setShowHikerProfile(true)}>
                 <UserRound size={14} />
                 Hiker Profile
+              </DropdownMenuItem>
+
+              <DropdownMenuItem onClick={() => navigate({ to: '/settings/profile' })}>
+                <IdCard size={14} />
+                Public profile
               </DropdownMenuItem>
 
               <DropdownMenuItem onClick={() => navigate({ to: '/settings' })}>

@@ -11,6 +11,24 @@ export function getHideCalories(): boolean {
   }
 }
 
+const promptKey = (key: string) => `prompt.dismissed.${key}`
+
+export function isPromptDismissed(key: string): boolean {
+  try {
+    return localStorage.getItem(promptKey(key)) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function dismissPrompt(key: string): void {
+  try {
+    localStorage.setItem(promptKey(key), '1')
+  } catch {
+    /* the prompt just comes back */
+  }
+}
+
 export function setHideCalories(hidden: boolean): void {
   try {
     localStorage.setItem(HIDE_CALORIES_KEY, hidden ? '1' : '0')

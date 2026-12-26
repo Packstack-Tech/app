@@ -1,6 +1,7 @@
 import type { Attribution } from '@/lib/attribution'
 
 import { SortOrder } from './image'
+import { Visibility } from './trip'
 import { OverpackMode, User } from './user'
 
 export type SendOtpRequest = {
@@ -36,22 +37,35 @@ export type UploadImage = {
   entity_id: number
 }
 
+/** Omitted fields are left alone; an empty string clears a profile field. */
 export type UpdateUser = {
   display_name?: string
-  username?: string
   email?: string
   unit_weight?: string
   unit_temperature?: string
   unit_distance?: string
-  bio?: string | null
+  bio?: string
   instagram_url?: string
   youtube_url?: string
   twitter_url?: string
-  reddit_url?: string
+  facebook_url?: string
   snap_url?: string
   personal_url?: string
   overpack_mode?: OverpackMode
   overpack_include_consumables?: boolean
+  default_trip_visibility?: Visibility
+}
+
+export type SaveProfile = {
+  /** Set only when it changed. */
+  username?: string
+  fields: UpdateUser
+}
+
+export type UsernameAvailability = {
+  available: boolean
+  /** Why not, in words for the user. */
+  reason: string | null
 }
 
 export type UpdateTripPhotoOrder = {
