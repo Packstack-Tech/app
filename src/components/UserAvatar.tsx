@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 
 import { cn } from '@/lib/utils'
 import { User } from '@/types/user'
@@ -8,9 +8,12 @@ interface Props {
   className?: string
 }
 
-/** The user's photo, or their initial when they haven't added one. */
+/** The user's photo, or their initial when there is none or it won't load. */
 export const UserAvatar: FC<Props> = ({ user, className }) => {
   const name = user.display_name?.trim() || user.username
+  const url = user.avatar?.s3_url
+  // Holds the URL, not a flag, so a new photo gets its own try.
+  const [failedUrl, setFailedUrl] = useState<string>()
 
   return (
     <span
@@ -19,8 +22,13 @@ export const UserAvatar: FC<Props> = ({ user, className }) => {
         className
       )}
     >
-      {user.avatar ? (
-        <img src={user.avatar.s3_url} alt={name} className="size-full object-cover" />
+      {url && url !== failedUrl ? (
+        <img
+          src={url}
+          alt={name}
+          className="size-full object-cover"
+          onError={() => setFailedUrl(url)}
+        />
       ) : (
         <span aria-hidden>{name.charAt(0).toUpperCase()}</span>
       )}
