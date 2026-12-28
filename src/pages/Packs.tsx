@@ -1,5 +1,5 @@
 import { FC, useMemo, useState } from 'react'
-import { isAfter, isSameDay, startOfDay } from 'date-fns'
+import { parseISO, startOfDay } from 'date-fns'
 import { Map, PlusIcon } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 
@@ -28,11 +28,7 @@ export const PacksPage: FC = () => {
 
     for (const trip of trips) {
       if (trip.removed) continue
-      if (
-        trip.start_date &&
-        (isAfter(new Date(trip.start_date), today) ||
-          isSameDay(new Date(trip.start_date), today))
-      ) {
+      if (trip.start_date && parseISO(trip.start_date) >= today) {
         upcoming.push(trip)
       } else {
         past.push(trip)

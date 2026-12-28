@@ -86,8 +86,8 @@ export const FREE_KIT_LIMIT = 1
 export const FREE_PACKS_PER_TRIP = 1
 
 // The "finish your profile" card and the "make this public" nudge on the Packs
-// page. Turn on when public profile pages are live.
-export const SOCIAL_PROMPTS_ENABLED: boolean = false
+// page. They point people at their public profile page on packstack.io.
+export const SOCIAL_PROMPTS_ENABLED: boolean = true
 
 // Mobile app store listings. Used by the "Get the app" bar shown to
 // phone-sized browsers in the web app and by the iOS Smart App Banner in

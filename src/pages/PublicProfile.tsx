@@ -1,3 +1,5 @@
+import { ExternalLink } from 'lucide-react'
+
 import { Button, Input } from '@/components/ui'
 import {
   Form,
@@ -18,6 +20,7 @@ import { useToast } from '@/hooks/useToast'
 import { useUser } from '@/hooks/useUser'
 import { Mixpanel } from '@/lib/mixpanel'
 import { BIO_MAX, LINK_FIELDS, ProfileValues } from '@/lib/profile'
+import { publicProfileUrl } from '@/lib/visibility'
 
 const SectionTitle = ({ children }: { children: string }) => (
   <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -30,6 +33,7 @@ export const PublicProfile = () => {
   const { toast } = useToast()
   const { form, save, saving } = useProfileForm(user)
   const values = form.watch()
+  const profileUrl = publicProfileUrl(user)
 
   const onSubmit = async (data: ProfileValues) => {
     const changed = Object.keys(form.formState.dirtyFields)
@@ -44,8 +48,22 @@ export const PublicProfile = () => {
       <div className="md:col-span-2">
         <h2>Public profile</h2>
         <p className="text-sm">
-          How you will appear to other people when you make trips public.
+          {profileUrl
+            ? 'How you appear to other people. Changes can take about a minute to show.'
+            : 'How you appear to other people. Your profile goes live when you make a trip public.'}
         </p>
+        {profileUrl && (
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => Mixpanel.track('Profile:Viewed public page')}
+            className="mt-2 inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+          >
+            View your profile
+            <ExternalLink size={14} aria-hidden />
+          </a>
+        )}
       </div>
 
       <div className="flex min-w-0 flex-col gap-8">

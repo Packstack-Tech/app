@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { format, formatDistanceToNowStrict } from 'date-fns'
+import { format, formatDistanceToNowStrict, isToday, parseISO } from 'date-fns'
 import { Calendar, CopyPlus, Loader2, RotateCw, Trash2Icon } from 'lucide-react'
 import { Link, useNavigate } from '@tanstack/react-router'
 
@@ -47,13 +47,18 @@ export const PackCard: FC<Props> = ({ trip, showCountdown, highlight }) => {
   const { created_at, start_date, end_date, id, title, location, removed, enrich_status } = trip
 
   const created = format(new Date(created_at), DATE_FORMAT)
-  const start = start_date ? format(new Date(start_date), DATE_FORMAT) : null
-  const end = end_date ? format(new Date(end_date), DATE_FORMAT) : null
+  // Trip dates have no time. parseISO reads them as local days; new Date() would
+  // read them as UTC, which is the day before in the Americas.
+  const startDay = start_date ? parseISO(start_date) : null
+  const start = startDay ? format(startDay, DATE_FORMAT) : null
+  const end = end_date ? format(parseISO(end_date), DATE_FORMAT) : null
   const dayTrip = start === end
 
   const countdown =
-    showCountdown && start_date
-      ? formatDistanceToNowStrict(new Date(start_date), { addSuffix: true })
+    showCountdown && startDay
+      ? isToday(startDay)
+        ? 'today'
+        : formatDistanceToNowStrict(startDay, { addSuffix: true })
       : null
 
   const onDelete = () => deleteTrip.mutate(id)

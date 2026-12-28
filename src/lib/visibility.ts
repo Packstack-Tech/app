@@ -38,6 +38,13 @@ export const visibilityOption = (visibility: Visibility) =>
 
 export const shareUrl = (trip: Trip) => `https://packstack.io/pack/${trip.uuid}`
 
+/** The user's page on the public site, or null while it doesn't exist: it is
+ * live only as long as they have a public trip. */
+export const publicProfileUrl = (user: UserInfo) =>
+  user.trips.some(t => t.visibility === 'public' && !t.removed)
+    ? `https://www.packstack.io/@${encodeURIComponent(user.username)}`
+    : null
+
 export const hasEnded = (trip: Trip) =>
   !!trip.end_date && trip.end_date < format(new Date(), 'yyyy-MM-dd')
 

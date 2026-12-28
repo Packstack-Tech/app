@@ -1,5 +1,5 @@
 import { FC, ReactNode, useEffect, useRef, useState } from 'react'
-import { differenceInCalendarDays } from 'date-fns'
+import { differenceInCalendarDays, parseISO } from 'date-fns'
 import { XIcon } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 
@@ -32,7 +32,7 @@ const tripToPublish = (trips: Trip[], isDismissed: (id: number) => boolean) =>
       trip =>
         trip.visibility === 'unlisted' &&
         hasEnded(trip) &&
-        differenceInCalendarDays(new Date(), new Date(trip.end_date!)) <=
+        differenceInCalendarDays(new Date(), parseISO(trip.end_date!)) <=
           PUBLISH_PROMPT_DAYS &&
         !isDismissed(trip.id)
     )
